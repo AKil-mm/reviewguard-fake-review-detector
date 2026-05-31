@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon & Flipkart Review Checker</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:420px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+    color:#fff;
+}
+
+h1{
+    text-align:center;
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+select, textarea, button{
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+}
+
+select, textarea{
+    outline:none;
+}
+
+textarea{
+    height:120px;
+    resize:none;
+}
+
+button{
+    background:#ffffff;
+    color:#333;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+.btn-group{
+    display:flex;
+    gap:10px;
+}
+
+#result{
+    margin-top:18px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.bar{
+    width:100%;
+    height:18px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:15px;
+}
+
+.fill{
+    height:100%;
+    width:0%;
+    background:limegreen;
+    transition:0.5s;
+}
+
+.platform{
+    margin-top:10px;
+    text-align:center;
+    font-size:18px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🛒 Review Checker</h1>
+
+<select id="platform">
+<option value="Amazon">🟠 Amazon</option>
+<option value="Flipkart">🔵 Flipkart</option>
+</select>
+
+<textarea id="review" placeholder="Paste review here..."></textarea>
+
+<div class="btn-group">
+<button onclick="checkReview()">Check Review</button>
+<button onclick="clearData()">Clear</button>
+</div>
+
+<div class="platform" id="platformText"></div>
+
+<div id="result"></div>
+
+<div class="bar">
+<div class="fill" id="fillBar"></div>
+</div>
+
+</div>
+
+<script>
+function checkReview(){
+
+let platform = document.getElementById("platform").value;
+let text = document.getElementById("review").value.toLowerCase();
+
+let fakeWords = ["fake","duplicate","waste","scam","worst","useless","bad quality","not original","damaged"];
+let realWords = ["excellent","best","original","satisfied","worth buying","good quality","amazing","fast delivery"];
+
+let fakeScore = 0;
+let realScore = 0;
+
+for(let word of fakeWords){
+    if(text.includes(word)) fakeScore++;
+}
+
+for(let word of realWords){
+    if(text.includes(word)) realScore++;
+}
+
+document.getElementById("platformText").innerHTML = platform + " Review Result";
+
+if(text.trim() == ""){
+    document.getElementById("result").innerHTML = "⚠ Please enter review";
+    document.getElementById("result").style.color = "orange";
+    document.getElementById("fillBar").style.width = "0%";
+}
+else if(fakeScore > realScore){
+
+    let score = 80;
+
+    document.getElementById("result").innerHTML = "⚠ Fake Review Detected";
+    document.getElementById("result").style.color = "red";
+    document.getElementById("fillBar").style.width = score + "%";
+    document.getElementById("fillBar").style.background = "red";
+}
+else{
+
+    let score = 90;
+
+    document.getElementById("result").innerHTML = "✅ Genuine Review";
+    document.getElementById("result").style.color = "lime";
+    document.getElementById("fillBar").style.width = score + "%";
+    document.getElementById("fillBar").style.background = "limegreen";
+}
+
+}
+
+function clearData(){
+document.getElementById("review").value = "";
+document.getElementById("result").innerHTML = "";
+document.getElementById("platformText").innerHTML = "";
+document.getElementById("fillBar").style.width = "0%";
+}
+</script>
+
+</body>
+</html>
